@@ -1,0 +1,41 @@
+name: Attach release downloads
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and package the release
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          sha256sum --check SHA256SUMS
+          edition="${RELEASE_TAG%.*}"
+          package="$RUNNER_TEMP/SOR_Energy_Downstream_${edition}_GitHub.zip"
+          git archive --format=zip --prefix="sor-energy-${edition}/" --output="$package" HEAD
+          printf 'EDITION=%s\nPACKAGE=%s\n' "$edition" "$package" >> "$GITHUB_ENV"
+      - name: Upload missing release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          existing="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          for asset in "docs/SOR_Energy_Downstream_DE_${EDITION}.pdf" "docs/SOR_Energy_Downstream_EN_${EDITION}.pdf" "$PACKAGE"; do
+            if ! grep -Fxq -- "${asset##*/}" <<< "$existing"; then
+              gh release upload "$RELEASE_TAG" "$asset" --repo "$GITHUB_REPOSITORY"
+            fi
+          done

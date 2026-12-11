@@ -34,7 +34,7 @@ The source files are [DE.md](docs/DE.md) and [EN.md](docs/EN.md). Both use [buil
 
 ## Release files
 
-Version `v1.0.0` includes the German and English working papers and the reference kit. The verification workflow runs the tests, reproduces the sample trace, and checks the file hashes on pushes and pull requests.
+[Release v1.0.0](https://github.com/philipp-gandolfi/sor-energy-downstream/releases/tag/v1.0.0) contains both working papers and the downloadable reference kit. The verification workflow runs the tests, reproduces the sample trace, and checks the file hashes on pushes and pull requests.
 
 ## Attribution and licence
 
