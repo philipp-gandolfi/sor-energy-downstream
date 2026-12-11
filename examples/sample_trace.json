@@ -1,0 +1,310 @@
+{
+  "events": [
+    {
+      "actor": "router",
+      "at": "2026-12-11T08:00:00+00:00",
+      "decision": {
+        "band": [
+          "A",
+          "B"
+        ],
+        "best_customer_option": "B",
+        "catalog_version": "EK-1.0",
+        "decided_at": "2026-12-11T08:00:00+00:00",
+        "disclose_alternative": null,
+        "fx_snapshot_id": "FX-CU-0800",
+        "input_sha256": "72fd25a3f75307bd9fd8d88e481a2b778d28ae50afd96df938b17b5c34f6bb58",
+        "next_action": "reserve physical capacity and record the quote",
+        "options": [
+          {
+            "id": "A",
+            "opportunity": "0.00",
+            "purchase": "1560.00",
+            "score": "0.9647692307692307692307692308",
+            "score_parts": [
+              "0.9615384615384615384615384615",
+              "0.92",
+              "1",
+              "1"
+            ],
+            "sell_before_match": "1747.20",
+            "status": "eligible",
+            "total": "1560.00"
+          },
+          {
+            "id": "B",
+            "opportunity": "400.00",
+            "purchase": "1500.00",
+            "score": "0.9700",
+            "score_parts": [
+              "1",
+              "0.85",
+              "1",
+              "1"
+            ],
+            "sell_before_match": "1680.00",
+            "status": "eligible",
+            "total": "1900.00"
+          },
+          {
+            "id": "C",
+            "opportunity": "400.00",
+            "purchase": "1620.00",
+            "sell_before_match": "1814.40",
+            "status": "eligible",
+            "total": "2020.00"
+          },
+          {
+            "id": "D",
+            "reason": "cutoff_expired_or_missing",
+            "status": "excluded"
+          }
+        ],
+        "owner": "operations",
+        "policy": "BE-ENERGY-1.0",
+        "promise": {
+          "currency": "CU",
+          "customer": "CUSTOMER-01",
+          "deliver_by": "2026-12-14T18:00:00+00:00",
+          "destination": "TERM-N1",
+          "litres": 20000,
+          "price": "1680.00",
+          "product": "ULSD",
+          "service": "bulk-delivery",
+          "spec": "SAMPLE-ULSD-01"
+        },
+        "quote_expires_at": "2026-12-11T12:00:00+00:00",
+        "reconciliation": {
+          "core_customer_price": "1680.00",
+          "core_reference": "SIMULATED-PRICE-ACK",
+          "delta": "0.00",
+          "router_customer_price": "1680.00",
+          "source": "simulation"
+        },
+        "request_id": "REQ-ULSD-0001",
+        "rounding": "half-up per cost line, then per total",
+        "route": {
+          "agreement": "SUP-A",
+          "contract_id": "TOP-A",
+          "cutoff_at": "2026-12-14T07:00:00+00:00",
+          "delivery_at": "2026-12-14T15:00:00+00:00",
+          "destination": "TERM-N1",
+          "id": "A",
+          "legs": [
+            {
+              "from": "GATE-R1",
+              "mode": "road",
+              "party": "SUPPLIER-A",
+              "service": "bulk-delivery",
+              "to": "TERM-N1"
+            }
+          ],
+          "lift_at": "2026-12-14T09:00:00+00:00",
+          "litres": 20000,
+          "lots": 1,
+          "origin": "GATE-R1",
+          "product": "ULSD",
+          "resource_id": "BATCH-A",
+          "service": "bulk-delivery",
+          "spec": "SAMPLE-ULSD-01",
+          "valid_until": "2026-12-11T12:00:00+00:00"
+        },
+        "snapshot_id": "SUPPLY-0800",
+        "state": "ready_to_hold"
+      },
+      "job": "REQ-ULSD-0001",
+      "next_action": "send the firm quote",
+      "owner": "operations",
+      "previous_hash": null,
+      "reason": null,
+      "sequence": 1,
+      "sha256": "78cdd6843b8754767da64700f454d96cfcbd28012c5f0e91d167e1a435585e3e",
+      "state": "offered",
+      "version": 1
+    },
+    {
+      "actor": "CUSTOMER-01",
+      "at": "2026-12-11T08:30:00+00:00",
+      "job": "REQ-ULSD-0001",
+      "next_action": "operations sends the nomination",
+      "previous_hash": "78cdd6843b8754767da64700f454d96cfcbd28012c5f0e91d167e1a435585e3e",
+      "sequence": 2,
+      "sha256": "e8226e4900e2edb78bd7d6e9f7c6e06f200a85bd92fd36ecc7f5a94835d35a85",
+      "state": "accepted",
+      "version": 1
+    },
+    {
+      "actor": "ops-demo",
+      "at": "2026-12-11T08:40:00+00:00",
+      "closure_ref": null,
+      "failed_resource": "BATCH-A",
+      "job": "REQ-ULSD-0001",
+      "next_action": "secure a replacement and check the existing promise",
+      "owner": "operations",
+      "previous_hash": "e8226e4900e2edb78bd7d6e9f7c6e06f200a85bd92fd36ecc7f5a94835d35a85",
+      "previous_nomination_closed": true,
+      "promise": {
+        "currency": "CU",
+        "customer": "CUSTOMER-01",
+        "deliver_by": "2026-12-14T18:00:00+00:00",
+        "destination": "TERM-N1",
+        "litres": 20000,
+        "price": "1680.00",
+        "product": "ULSD",
+        "service": "bulk-delivery",
+        "spec": "SAMPLE-ULSD-01"
+      },
+      "reason": "supplier A declined",
+      "sequence": 3,
+      "sha256": "6d679ab8e6405416f780f000711e152e58784efad89ba7eebf9a6e160fd47a98",
+      "state": "blocked_replan",
+      "version": 1
+    },
+    {
+      "actor": "ops-demo",
+      "approval": null,
+      "at": "2026-12-11T08:46:00+00:00",
+      "decision": {
+        "band": [
+          "B"
+        ],
+        "best_customer_option": "B",
+        "catalog_version": "EK-1.0",
+        "decided_at": "2026-12-11T08:45:00+00:00",
+        "disclose_alternative": null,
+        "fx_snapshot_id": "FX-CU-0800",
+        "input_sha256": "f29a440067558e76ef069c472fbc8c389b756de15c642ca57e58592e3e353d7e",
+        "next_action": "reserve physical capacity and record the quote",
+        "options": [
+          {
+            "id": "A",
+            "reason": "capacity_insufficient",
+            "status": "excluded"
+          },
+          {
+            "id": "B",
+            "opportunity": "400.00",
+            "purchase": "1500.00",
+            "score": "0.9700",
+            "score_parts": [
+              "1",
+              "0.85",
+              "1",
+              "1"
+            ],
+            "sell_before_match": "1680.00",
+            "status": "eligible",
+            "total": "1900.00"
+          },
+          {
+            "id": "C",
+            "opportunity": "400.00",
+            "purchase": "1620.00",
+            "sell_before_match": "1814.40",
+            "status": "eligible",
+            "total": "2020.00"
+          },
+          {
+            "id": "D",
+            "reason": "cutoff_expired_or_missing",
+            "status": "excluded"
+          }
+        ],
+        "owner": "operations",
+        "policy": "BE-ENERGY-1.0",
+        "promise": {
+          "currency": "CU",
+          "customer": "CUSTOMER-01",
+          "deliver_by": "2026-12-14T18:00:00+00:00",
+          "destination": "TERM-N1",
+          "litres": 20000,
+          "price": "1680.00",
+          "product": "ULSD",
+          "service": "bulk-delivery",
+          "spec": "SAMPLE-ULSD-01"
+        },
+        "quote_expires_at": "2026-12-11T12:00:00+00:00",
+        "reconciliation": {
+          "core_customer_price": "1680.00",
+          "core_reference": "SIMULATED-PRICE-ACK",
+          "delta": "0.00",
+          "router_customer_price": "1680.00",
+          "source": "simulation"
+        },
+        "request_id": "REQ-ULSD-0001",
+        "rounding": "half-up per cost line, then per total",
+        "route": {
+          "agreement": "SUP-B",
+          "contract_id": null,
+          "cutoff_at": "2026-12-14T07:00:00+00:00",
+          "delivery_at": "2026-12-14T15:00:00+00:00",
+          "destination": "TERM-N1",
+          "id": "B",
+          "legs": [
+            {
+              "from": "GATE-R1",
+              "mode": "road",
+              "party": "SUPPLIER-B",
+              "service": "bulk-delivery",
+              "to": "TERM-N1"
+            }
+          ],
+          "lift_at": "2026-12-14T09:00:00+00:00",
+          "litres": 20000,
+          "lots": 1,
+          "origin": "GATE-R1",
+          "product": "ULSD",
+          "resource_id": "BATCH-B",
+          "service": "bulk-delivery",
+          "spec": "SAMPLE-ULSD-01",
+          "valid_until": "2026-12-11T12:00:00+00:00"
+        },
+        "snapshot_id": "SUPPLY-0845",
+        "state": "ready_to_hold"
+      },
+      "job": "REQ-ULSD-0001",
+      "new_promise": {
+        "currency": "CU",
+        "customer": "CUSTOMER-01",
+        "deliver_by": "2026-12-14T18:00:00+00:00",
+        "destination": "TERM-N1",
+        "litres": 20000,
+        "price": "1680.00",
+        "product": "ULSD",
+        "service": "bulk-delivery",
+        "spec": "SAMPLE-ULSD-01"
+      },
+      "next_action": "operations sends the replacement nomination",
+      "previous_hash": "6d679ab8e6405416f780f000711e152e58784efad89ba7eebf9a6e160fd47a98",
+      "previous_promise": {
+        "currency": "CU",
+        "customer": "CUSTOMER-01",
+        "deliver_by": "2026-12-14T18:00:00+00:00",
+        "destination": "TERM-N1",
+        "litres": 20000,
+        "price": "1680.00",
+        "product": "ULSD",
+        "service": "bulk-delivery",
+        "spec": "SAMPLE-ULSD-01"
+      },
+      "reason": "supplier B confirmed distinct capacity",
+      "sequence": 4,
+      "sha256": "4887a43d3c00e7e53c82171465e6425a848d1b98c29223702d45aa6a87998809",
+      "state": "accepted",
+      "version": 2
+    },
+    {
+      "actor": "ops-demo",
+      "at": "2026-12-11T08:47:00+00:00",
+      "job": "REQ-ULSD-0001",
+      "next_action": "await confirmed lift",
+      "nomination_reference": "NOM-B-DEMO",
+      "previous_hash": "4887a43d3c00e7e53c82171465e6425a848d1b98c29223702d45aa6a87998809",
+      "sequence": 5,
+      "sha256": "c9f5c1700eb93d040d64a940aa58633ad42603ed20e7c80dbd3dabd77c023a9b",
+      "state": "nominated",
+      "version": 2
+    }
+  ],
+  "evidence": "SAMPLE DATA"
+}
